@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 27th Birthday My Sona - Chinki ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2b0518 0%, #5c0b33 35%, #8b1348 70%, #4a0736 100%);
+    background-size: 300% 300%;
+    animation: bgShift 12s ease infinite;
+    color: #fff;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Falling Roses */
+  .rose-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .rose {
+    position: absolute;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+    opacity: 0.9;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg) translateX(0px); opacity: 1; }
+    50% { transform: translateY(50vh) rotate(180deg) translateX(25px); }
+    100% { transform: translateY(105vh) rotate(360deg) translateX(-25px); opacity: 0.3; }
+  }
+
+  /* Music Bar */
+  .music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 100;
+    background: rgba(255, 105, 180, 0.3);
+    border: 1px solid #ff85c1;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+  }
+
+  /* Main Glass Card */
+  .card {
+    position: relative;
+    z-index: 10;
+    max-width: 560px;
+    width: 100%;
+    background: rgba(45, 5, 28, 0.65);
+    border: 1.5px solid rgba(255, 133, 193, 0.45);
+    border-radius: 28px;
+    padding: 32px 24px;
+    text-align: center;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 46, 130, 0.35);
+    animation: fadeIn 0.8s ease;
+  }
+
+  .page { display: none; animation: slideUp 0.7s ease forwards; }
+  .page.active { display: block; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(25px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff2a7a, #9b2cff);
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  h1, h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #ffb3d9;
+    text-shadow: 0 2px 12px rgba(255, 51, 133, 0.7);
+  }
+  h1 { font-size: 2.5rem; margin-bottom: 14px; }
+  h2 { font-size: 2.2rem; margin-bottom: 14px; }
+
+  .message-text {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #ffe6f2;
+    margin-bottom: 22px;
+  }
+
+  .highlight-name {
+    color: #ff66b2;
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  /* Next Button */
+  .next-btn {
+    background: linear-gradient(135deg, #ff1e7a, #a61eff);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255, 30, 122, 0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 10px;
+  }
+  .next-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(255, 30, 122, 0.75);
+  }
+
+  /* Teddy & Cake Animation Box (Page 2) */
+  .gift-stage {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px dashed #ff85c1;
+    border-radius: 20px;
+    padding: 18px;
+    margin: 18px 0;
+  }
+  .gift-characters {
+    font-size: 3.4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    animation: bounceGift 1.8s ease-in-out infinite;
+  }
+  @keyframes bounceGift {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .love-tag {
+    display: inline-block;
+    margin-top: 10px;
+    background: #ff2a7a;
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.45rem;
+    box-shadow: 0 4px 15px rgba(255, 42, 122, 0.6);
+  }
+
+  /* Shayari Box (Page 3) */
+  .shayari-box {
+    background: linear-gradient(145deg, rgba(155, 44, 255, 0.22), rgba(255, 30, 122, 0.22));
+    border-left: 4px solid #ff66b2;
+    border-right: 4px solid #c44dff;
+    border-radius: 18px;
+    padding: 24px 18px;
+    margin: 18px 0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: #fff0f7;
+    box-shadow: inset 0 0 20px rgba(255, 105, 180, 0.2);
+  }
+
+  /* 4 Photos Grid Animation (Page 4) */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .polaroid {
+    background: #fff;
+    padding: 8px 8px 24px 8px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    animation: floatPhoto 3.5s ease-in-out infinite;
+    overflow: hidden;
+  }
+  .polaroid:nth-child(2) { animation-delay: 0.8s; }
+  .polaroid:nth-child(3) { animation-delay: 1.6s; }
+  .polaroid:nth-child(4) { animation-delay: 2.4s; }
+
+  @keyframes floatPhoto {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50% { transform: translateY(-8px) rotate(1.5deg); }
+  }
+  .polaroid img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    animation: kenBurns 8s ease-in-out infinite alternate;
+  }
+  @keyframes kenBurns {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+  }
+  .polaroid span {
+    display: block;
+    color: #8b1348;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
+  /* Page 5 Nicknames */
+  .nicknames {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0;
+  }
+  .nick-pill {
+    background: rgba(255, 105, 180, 0.25);
+    border: 1px solid #ff85c1;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    color: #ffd6eb;
+    animation: pulseHeart 2s infinite;
+  }
+  @keyframes pulseHeart {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Background Song -->
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+  <button class="music-btn" onclick="toggleMusic()" id="musicStatus">🎵 Play Ishq Wala Love</button>
+
+  <!-- Falling Roses Container -->
+  <div class="rose-container" id="roseContainer"></div>
+
+  <div class="card">
+    <!-- PAGE 1 -->
+    <div class="page active" id="page1">
+      <div class="badge">18 December • Special Surprise</div>
+      <h1>Happy Birthday Chinki ❤️</h1>
+      <p class="message-text">
+        “Apke birthday pr hum apke didar na kr ske to kya hua, apke special day ko or special bnane ke liye meri taraf se ek chota sa tohfa apke liye... <br><br>
+        <span class="highlight-name">For my dearest wife, My Sona ❤️</span>”
+      </p>
+      <p style="font-size: 0.9rem; color: #ffb3d9; margin-bottom: 18px;">— From your Keshav 💕</p>
+      <button class="next-btn" onclick="startSurprise()">Open Your Birthday Gift 🎁✨</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+      <div class="badge">Page 2 of 5 • Birthday Wishes</div>
+      <h2>Happy 27th Birthday My Love 🎂</h2>
+      <p class="message-text" style="font-size: 0.98rem;">
+        Happy 27th Birthday to the most beautiful soul ever.<br>
+        May this year bring endless smiles, success, peace, and love into your life.<br>
+        You deserve every happiness in the world.<br>
+        Keep shining, keep dreaming, and never stop being amazing.<br>
+        Someone secretly admires you more than words can ever express. ❤️
+      </p>
+
+      <!-- Cute Guy Gifting Teddy & Cake Animation -->
+      <div class="gift-stage">
+        <div class="gift-characters">
+          <span>🧑🏻‍💼</span>
+          <span>➡️</span>
+          <span>🧸🎂</span>
+          <span>👸🏻</span>
+        </div>
+        <div class="love-tag">“I love you a lot” ❤️</div>
+      </div>
+
+      <button class="next-btn" onclick="goToPage(3)">Read Special Shayari 💌➡️</button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="page3">
+      <div class="badge">Page 3 of 5 • Dil Ki Baat</div>
+      <h2>Sirf Tumhare Liye, Chinki 🌹</h2>
+      <div class="shayari-box">
+        Har mushkil or pyari raat ka dekha pyara sa khwab ho tum,<br>
+        Meri har ek dua ka mila haseen jawab ho tum,<br>
+        Jab se aayi ho zindagi mein banke humsafar meri,<br>
+        Lafzon par mere rehti ho sirf tum hi tum...<br>
+        <strong>tum hi tum... tum hi tum! ❤️</strong>
+      </div>
+      <p style="font-size: 0.9rem; color: #ffb3d9; margin-bottom: 14px;">— Sirf Tumhara Keshav</p>
+      <button class="next-btn" onclick="goToPage(4)">See Our Beautiful Memories 📸➡️</button>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page" id="page4">
+      <div class="badge">Page 4 of 5 • Our Memories</div>
+      <h2>Keshav ❤️ Chinki</h2>
+      <div class="photo-grid">
+        <div class="polaroid">
+          <img src="photo1.jpg" alt="Memory 1">
+          <span>My Sona ❤️</span>
+        </div>
+        <div class="polaroid">
+          <img src="photo2.jpg" alt="Memory 2">
+          <span>My Happiness ✨</span>
+        </div>
+        <div class="polaroid">
+          <img src="photo3.jpg" alt="Memory 3">
+          <span>Forever Together 💕</span>
+        </div>
+        <div class="polaroid">
+          <img src="photo4.jpg" alt="Memory 4">
+          <span>My World 🌹</span>
+        </div>
+      </div>
+      <button class="next-btn" onclick="goToPage(5)">One Last Message 💖➡️</button>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div class="page" id="page5">
+      <div class="badge">Page 5 of 5 • Forever Yours</div>
+      <h2>I Love You So Much ❤️</h2>
+      <p class="message-text">
+        Thanks for watching this, I hope you like it!<br>
+        <strong>My dear Wife Chinki</strong>, I so much love you...
+      </p>
+      <div class="nicknames">
+        <span class="nick-pill">My Sona ❤️</span>
+        <span class="nick-pill">My Jana 💕</span>
+        <span class="nick-pill">My Janeman 😘</span>
+        <span class="nick-pill">My Bukku 🧸</span>
+        <span class="nick-pill">My Darling 💖</span>
+      </div>
+      <p style="margin-top: 18px; font-family: 'Dancing Script', cursive; font-size: 1.6rem; color: #ff85c1;">
+        Happy 27th Birthday Once Again! 🎂🥂<br>— Forever Yours, Keshav
+      </p>
+      <button class="next-btn" onclick="goToPage(1)" style="margin-top: 18px; font-size: 0.85rem; padding: 10px 22px;">Watch Again 🔄</button>
+    </div>
+  </div>
+
+<script>
+  // Create Falling Roses
+  const roseContainer = document.getElementById('roseContainer');
+  const petals = ['🌹', '🌸', '🌺', '❤️', '🌷'];
+  for (let i = 0; i < 28; i++) {
+    const rose = document.createElement('div');
+    rose.className = 'rose';
+    rose.innerText = petals[Math.floor(Math.random() * petals.length)];
+    rose.style.left = Math.random() * 100 + 'vw';
+    rose.style.animationDuration = (Math.random() * 5 + 5) + 's';
+    rose.style.animationDelay = (Math.random() * 5) + 's';
+    rose.style.fontSize = (Math.random() * 14 + 18) + 'px';
+    roseContainer.appendChild(rose);
+  }
+
+  // Music & Navigation
+  const music = document.getElementById('bgMusic');
+  const musicStatus = document.getElementById('musicStatus');
+  let isPlaying = false;
+
+  function startSurprise() {
+    music.play().then(() => {
+      isPlaying = true;
+      musicStatus.innerText = '⏸️ Ishq Wala Love Playing';
+    }).catch(() => {});
+    goToPage(2);
+  }
+
+  function toggleMusic() {
+    if (isPlaying) {
+      music.pause();
+      isPlaying = false;
+      musicStatus.innerText = '▶️ Play Ishq Wala Love';
+    } else {
+      music.play();
+      isPlaying = true;
+      musicStatus.innerText = '⏸️ Ishq Wala Love Playing';
+    }
+  }
+
+  function goToPage(num) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + num).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
